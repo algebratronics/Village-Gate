@@ -3,13 +3,15 @@ import { h } from './ui.js';
 import { t } from './i18n.js';
 import { locate, state } from './state.js';
 
-const LEAFLET = 'https://unpkg.com/leaflet@1.9.4/dist/';
+// Leaflet as published on npm, each file locked by its SHA-384 hash.
+const LEAFLET = 'https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/';
+const LEAFLET_SRI = { css: 'sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H', js: 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH' };
 let loading;
 export function loadLeaflet() {
   if (window.L) return Promise.resolve(window.L);
   return loading ||= new Promise((resolve, reject) => {
-    document.head.append(h('link', { rel: 'stylesheet', href: LEAFLET + 'leaflet.css', crossorigin: '' }));
-    const s = h('script', { src: LEAFLET + 'leaflet.js', crossorigin: '' });
+    document.head.append(h('link', { rel: 'stylesheet', href: LEAFLET + 'leaflet.css', integrity: LEAFLET_SRI.css, crossorigin: 'anonymous' }));
+    const s = h('script', { src: LEAFLET + 'leaflet.js', integrity: LEAFLET_SRI.js, crossorigin: 'anonymous' });
     s.onload = () => resolve(window.L);
     s.onerror = () => { loading = null; reject(new Error('map_load_failed')); };
     document.head.append(s);

@@ -81,6 +81,13 @@ demand heatmap, accept requests, and deliver. Group = village. The session langu
 - Services: 109 categories in 16 sectors plus 22 place types, all in `js/shared.js` and copied into
   `seed_categories()`. Each has hidden search words. "I need…" = big popular tiles, search with voice, then sectors.
 
+## Library lock and CSP (2026-12-07)
+- Supabase loads from the npm UMD file (`@supabase/supabase-js@2.49.4/dist/umd/supabase.js`) with an SRI hash,
+  Leaflet from jsDelivr (not unpkg) with SRI on leaflet.js and leaflet.css, and three.js through the import map's
+  `integrity`. index.html has a Content-Security-Policy listing every outside host the app talks to (Supabase,
+  jsDelivr, OSM tiles, Nominatim, the Overpass mirrors, Wikidata, the Overture bucket). The import map is allowed by its
+  sha256 in script-src: change the import map → recompute that hash. New outside host or library → add it there.
+
 ## App behaviour
 - Demo mode when config.js is empty or the URL has `?demo`: localStorage sample data, a "Demo" badge,
   and a role switcher. Views only call js/data.js, never Supabase directly.

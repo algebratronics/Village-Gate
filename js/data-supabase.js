@@ -1,6 +1,17 @@
 // Supabase backend. Same `api` shape as data-demo.js. All permission checks live in the
 // database (RLS + security definer functions in supabase/schema.sql); this file only calls them.
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm';
+// The Supabase library: the file exactly as published on npm, locked by its SHA-384 hash,
+// so the browser refuses it if the copy on the CDN is ever tampered with.
+const { createClient } = await new Promise((resolve, reject) => {
+  if (window.supabase?.createClient) return resolve(window.supabase);
+  const s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js';
+  s.integrity = 'sha384-rwykjmWNwVxboyFmvK9OXN0wj9hnMHA2aAHtits54DuACyCq0M2PrSNxhRb+hvXT';
+  s.crossOrigin = 'anonymous';
+  s.onload = () => resolve(window.supabase);
+  s.onerror = () => reject(new Error('lib_failed'));
+  document.head.appendChild(s);
+});
 import { SUPABASE_URL, SUPABASE_KEY } from '../config.js';
 
 const sb = createClient(SUPABASE_URL, SUPABASE_KEY, {
