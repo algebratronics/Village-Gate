@@ -11,6 +11,8 @@ demand heatmap, accept requests, and deliver. Group = village. The session langu
 - Plain HTML, CSS and JS ES modules. No framework, no build step, no npm. CDN libraries only as pinned
   URLs (Leaflet 1.9, three.js), loaded lazily.
 - GitHub Pages under `/Village-Gate/`. Every path is relative (`./`) and never starts with `/`.
+  One exception: `id` in manifest.webmanifest is `/Village-Gate/`, because browsers resolve it from the domain root.
+  With `./` it was the same app ID as the other apps on algebratronics.com.
 - Files: index.html, config.js, manifest.webmanifest, sw.js, .nojekyll, css/style.css, js/app.js,
   js/data.js, js/data-demo.js, js/data-supabase.js, js/ui.js, js/i18n.js, js/views-*.js,
   supabase/schema.sql, README.md, LICENSE (MIT). Extra helpers: js/state.js (shared state, go(), query()),
